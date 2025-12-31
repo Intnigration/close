@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 🎁</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div class="screen active" id="welcome">
+            <div class="welcome-text">
+                <p>Congratulations</p>
+                <p>You are the closest person</p>
+                <p>So this website is only for you</p>
+            </div>
+            <button class="btn" onclick="showGift()">Continue</button>
+        </div>
+
+        <!-- Gift Screen -->
+        <div class="screen" id="gift">
+            <div class="fireworks" id="fireworksContainer"></div>
+            <div class="gift-container" id="giftContainer" onclick="openGift()">
+                <div class="gift-box">
+                    <div class="gift-lid" id="lid">
+                        <div class="bow"></div>
+                    </div>
+                    <div class="ribbon-v"></div>
+                    <div class="ribbon-h"></div>
+                </div>
+            </div>
+            <p class="click-hint" id="clickHint">Click the gift to open it!</p>
+            <div class="gift-text" id="giftText">YOU</div>
+            <button class="btn" id="nextBtn" style="display: none;" onclick="showLetter()">Next</button>
+        </div>
+
+        <!-- Letter Screen -->
+        <div class="screen" id="letter">
+            <div class="letter">
+                <div class="letter-title">Yes You ❤️</div>
+                <p>You are a gift that I'm very thankful for.</p>
+                <p>Thank you for being in my life and making it so beautiful.</p>
+                <p>May God give you the best health and make your dreams come true.</p>
+                <p>Thank you for everything.</p>
+                <p>Every small thing you did or said means so much to me.</p>
+                <p>I'm happy and lucky to have you, really.</p>
+                <p>And may God keep you in my life always.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showGift() {
+            document.getElementById('welcome').classList.remove('active');
+            document.getElementById('gift').classList.add('active');
+        }
+
+        function createFirework(x, y) {
+            const colors = ['#FFD700', '#FF6347', '#00FF00', '#FFFFFF', '#FF1493', '#00CED1'];
+            const fireworksContainer = document.getElementById('fireworksContainer');
+            
+            for (let i = 0; i < 30; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                const angle = (Math.PI * 2 * i) / 30;
+                const velocity = 100 + Math.random() * 100;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+                
+                firework.style.setProperty('--tx', tx + 'px');
+                firework.style.setProperty('--ty', ty + 'px');
+                
+                fireworksContainer.appendChild(firework);
+                
+                setTimeout(() => firework.remove(), 1500);
+            }
+        }
+
+        function createSparkles() {
+            const fireworksContainer = document.getElementById('fireworksContainer');
+            const colors = ['#FFD700', '#FFFFFF', '#FF6347'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = -10 + 'px';
+                    sparkle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    sparkle.style.animationDelay = Math.random() * 0.5 + 's';
+                    
+                    fireworksContainer.appendChild(sparkle);
+                    
+                    setTimeout(() => sparkle.remove(), 2000);
+                }, i * 50);
+            }
+        }
+
+        function launchFireworks() {
+            // Launch multiple fireworks
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight * 0.7;
+                    createFirework(x, y);
+                }, i * 200);
+            }
+            
+            // Continuous sparkles
+            createSparkles();
+            setTimeout(createSparkles, 1000);
+            setTimeout(createSparkles, 2000);
+        }
+
+        function openGift() {
+            const lid = document.getElementById('lid');
+            const giftText = document.getElementById('giftText');
+            const nextBtn = document.getElementById('nextBtn');
+            const giftContainer = document.getElementById('giftContainer');
+            const clickHint = document.getElementById('clickHint');
+            
+            if (!lid.classList.contains('open')) {
+                lid.classList.add('open');
+                clickHint.style.display = 'none';
+                
+                setTimeout(() => {
+                    giftContainer.classList.add('hide');
+                    giftText.classList.add('show');
+                    launchFireworks();
+                    
+                    setTimeout(() => {
+                        nextBtn.style.display = 'inline-block';
+                        nextBtn.style.animation = 'fade-in-up 0.8s ease-out';
+                    }, 1500);
+                }, 800);
+            }
+        }
+
+        function showLetter() {
+            document.getElementById('gift').classList.remove('active');
+            document.getElementById('letter').classList.add('active');
+        }
+    </script>
+</body>
+</html>
